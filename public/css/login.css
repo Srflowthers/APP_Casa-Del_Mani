@@ -1,0 +1,1150 @@
+/* Variables globales */
+:root {
+    --primary-gradient: linear-gradient(135deg, #4a0954 0%, #ff69b4 100%);
+    --panel-bg: rgba(0, 0, 0, 0.6);
+    --btn-gradient: linear-gradient(45deg, #7928ca, #ff0080);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(30, 30, 30, 0.7);
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+}
+
+/* Estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    font-size: 16px;
+}
+
+/* Ajuste de font-size responsivo */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+}
+
+body {
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: white;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+/* Ajustes de padding responsivos para body */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+        align-items: flex-start;
+        padding-top: 120px;
+        /* Espacio para el logo */
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+        padding-top: 100px;
+    }
+}
+
+/* Fondo de estrellas */
+body::before {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#ff85c0 1px, transparent 1px),
+        radial-gradient(#c385ff 1px, transparent 1px),
+        radial-gradient(#ffffff 1px, transparent 1px);
+    background-size: 50px 50px, 100px 100px, 150px 150px;
+    background-position: 0 0, 25px 25px, 50px 50px;
+    opacity: 0.3;
+    z-index: 0;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+/* Ajustes del fondo de estrellas para móviles */
+@media (max-width: 768px) {
+    body::before {
+        background-size: 30px 30px, 60px 60px, 90px 90px;
+        opacity: 0.2;
+    }
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
+
+/* Contenedor principal de autenticación */
+.auth-container,
+.card-custom {
+    background: var(--panel-bg);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 700px;
+    min-width: 400px;
+    padding: 2rem;
+    margin: 0 auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    position: relative;
+    /* ✅ PERFECTO - NECESARIO PARA EL ::after */
+    transition: all 0.3s ease;
+    margin-top: 50px;
+    /* 👈 ✅ CORREGIDO: era "1spx", ahora es "50px" */
+}
+
+/* Ajustes responsivos para contenedores */
+@media (max-width: 768px) {
+
+    .auth-container,
+    .card-custom {
+        max-width: 95%;
+        min-width: 280px;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auth-container,
+    .card-custom {
+        max-width: 100%;
+        min-width: 280px;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Hover effects solo para dispositivos no táctiles */
+@media (hover: hover) and (pointer: fine) {
+
+    .auth-container:hover,
+    .card-custom:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* Logo externo posicionado en la parte superior */
+.logo-externo {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+}
+
+.logo-externo img {
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 15px rgba(255, 150, 220, 0.8));
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Ajustes del logo para móviles */
+@media (max-width: 768px) {
+    .logo-externo {
+        top: 10px;
+    }
+
+    .logo-externo img {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-externo {
+        top: 5px;
+    }
+
+    .logo-externo img {
+        max-width: 120px;
+    }
+}
+
+@keyframes glow {
+    0% {
+        filter: drop-shadow(0 0 15px rgba(255, 150, 220, 0.8));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 25px rgba(255, 150, 220, 1));
+    }
+}
+
+/* Título de formularios */
+h1,
+h2,
+.form-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(45deg, #ff69b4, #c385ff, #4a86e8);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Ajustes de títulos para móviles */
+@media (max-width: 768px) {
+
+    h1,
+    h2,
+    .form-title {
+        font-size: 1.7rem;
+        margin-bottom: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h1,
+    h2,
+    .form-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Mensajes de información */
+.mb-4.text-sm.text-gray-600 {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 4px solid var(--btn-gradient);
+    margin-bottom: 1.5rem;
+}
+
+/* Ajustes para mensajes en móviles */
+@media (max-width: 480px) {
+    .mb-4.text-sm.text-gray-600 {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+        margin-bottom: 1.2rem;
+    }
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+@media (max-width: 480px) {
+    form {
+        gap: 1.2rem;
+    }
+}
+
+/* Grupos de inputs */
+.mb-4,
+.mt-4,
+div {
+    position: relative;
+}
+
+/* Labels */
+label,
+.input-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+
+    label,
+    .input-label {
+        font-size: 0.8rem;
+        margin-bottom: 0.4rem;
+    }
+}
+
+/* Inputs personalizados */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+.input-custom {
+    width: 100%;
+    height: 3.2rem;
+    border-radius: 8px;
+    background: var(--input-bg);
+    border: 2px solid var(--border-color);
+    color: white;
+    padding: 0 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Ajustes de inputs para móviles */
+@media (max-width: 768px) {
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    .input-custom {
+        height: 3.5rem;
+        /* Más alto para mejor touch target */
+        font-size: 16px;
+        /* Previene zoom en iOS */
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    .input-custom {
+        height: 3.2rem;
+        font-size: 16px;
+        padding: 0 0.8rem;
+    }
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+.input-custom::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+.input-custom:focus {
+    outline: none;
+    background: rgba(60, 60, 60, 0.8);
+    border-color: #ff69b4;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Efectos de focus solo en dispositivos no táctiles */
+@media (hover: none) and (pointer: coarse) {
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    .input-custom:focus {
+        transform: none;
+    }
+}
+
+/* Checkbox personalizado */
+input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: #ff69b4;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    input[type="checkbox"] {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}
+
+/* Botones primarios */
+.button-custom,
+button[type="submit"],
+.primary-button,
+button {
+    width: 100%;
+    height: 3.2rem;
+    border-radius: 8px;
+    background: var(--btn-gradient);
+    color: white;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ajustes de botones para móviles */
+@media (max-width: 768px) {
+
+    .button-custom,
+    button[type="submit"],
+    .primary-button,
+    button {
+        height: 3.5rem;
+        /* Mejor touch target */
+        font-size: 1rem;
+        border-radius: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .button-custom,
+    button[type="submit"],
+    .primary-button,
+    button {
+        height: 3.2rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Hover effects solo para dispositivos no táctiles */
+@media (hover: hover) and (pointer: fine) {
+
+    .button-custom:hover,
+    button[type="submit"]:hover,
+    .primary-button:hover,
+    button:hover {
+        background: linear-gradient(45deg, #9140e8, #ff3998);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.button-custom:active,
+button[type="submit"]:active,
+.primary-button:active,
+button:active {
+    transform: translateY(1px);
+}
+
+/* Efecto de ondas en botones */
+.button-custom::before,
+button[type="submit"]::before,
+.primary-button::before,
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.button-custom:active::before,
+button[type="submit"]:active::before,
+.primary-button:active::before,
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Enlaces */
+a {
+    color: #ff69b4;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a:hover {
+        color: #c385ff;
+        text-shadow: 0 0 5px rgba(195, 133, 255, 0.5);
+    }
+}
+
+/* Mensajes de error */
+.error-msg,
+.input-error,
+.mt-2 {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 4px;
+    border-left: 3px solid var(--error-color);
+}
+
+@media (max-width: 480px) {
+
+    .error-msg,
+    .input-error,
+    .mt-2 {
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+}
+
+/* Mensajes de éxito */
+.mb-4.font-medium.text-sm.text-green-600 {
+    color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--success-color);
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .mb-4.font-medium.text-sm.text-green-600 {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Status de sesión */
+.auth-session-status {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .auth-session-status {
+        padding: 0.8rem;
+        margin-bottom: 1.2rem;
+    }
+}
+
+/* Flexbox para elementos en línea */
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+/* Ajustes de flex para móviles */
+@media (max-width: 480px) {
+    .flex.justify-between {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .flex.justify-between .justify-end {
+        align-self: stretch;
+    }
+}
+
+/* Espaciado */
+.ml-2 {
+    margin-left: 0.5rem;
+}
+
+.ml-3 {
+    margin-left: 0.75rem;
+}
+
+.ms-4 {
+    margin-left: 1rem;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+/* Ajustes de espaciado para móviles */
+@media (max-width: 480px) {
+    .ml-2 {
+        margin-left: 0.4rem;
+    }
+
+    .ml-3 {
+        margin-left: 0.6rem;
+    }
+
+    .ms-4 {
+        margin-left: 0.8rem;
+    }
+
+    .mt-4 {
+        margin-top: 0.8rem;
+    }
+
+    .mb-4 {
+        margin-bottom: 0.8rem;
+    }
+}
+
+/* Bloque para checkbox */
+.block {
+    display: block;
+}
+
+/* Fix para navegadores que no soportan backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+
+    .auth-container,
+    .card-custom {
+        background: rgba(0, 0, 0, 0.85);
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-container,
+.card-custom {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Reducir animaciones en dispositivos móviles */
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-container,
+    .card-custom {
+        animation: none;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Estilos específicos para formulario de verificación de email */
+.verification-container {
+    text-align: center;
+}
+
+.verification-container .flex {
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .verification-container .flex {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+}
+
+/* Estilos para el token oculto */
+input[type="hidden"] {
+    display: none;
+}
+
+/* Mejoras de accesibilidad */
+input:focus,
+button:focus,
+a:focus {
+    outline: 2px solid rgba(255, 105, 180, 0.5);
+    outline-offset: 2px;
+}
+
+/* Hover effects mejorados solo para desktop */
+@media (hover: hover) and (pointer: fine) {
+
+    .auth-container::after,
+    .card-custom::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent, rgba(255, 105, 180, 0.1), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        border-radius: inherit;
+        z-index: -1;
+        /* 👈 ✅ AGREGADO PARA QUE ESTÉ DETRÁS */
+    }
+
+    .auth-container:hover::after,
+    .card-custom:hover::after {
+        opacity: 1;
+    }
+}
+
+/* CSS SOLO PARA EL LOGO */
+.LOGO {
+    position: fixed;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    /* 👇 Agregar estas propiedades */
+    padding: 0px;
+    /* Área visible más grande */
+}
+
+.LOGO img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 20px rgba(255, 105, 180, 0.4)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 0px;
+    box-sizing: border-box;
+    /* 👇 Solo detectar hover en píxeles visibles */
+    -webkit-clip-path: url(#logo-shape);
+    clip-path: url(#logo-shape);
+}
+
+/* Ajustes del LOGO para móviles */
+@media (max-width: 768px) {
+    .LOGO {
+        top: -5px;
+    }
+
+    .LOGO img {
+        width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .LOGO {
+        top: 0px;
+    }
+
+    .LOGO img {
+        width: 150px;
+        border-radius: 10px;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .LOGO:hover img {
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.8));
+        transform: scale(1.05);
+    }
+}
+
+/* CAMBIO DE FONDO COMPLETO */
+body.logo-hover-active {
+    background: linear-gradient(135deg,
+            #ff1493 0%,
+            #8a2be2 25%,
+            #4b0082 50%,
+            #ff69b4 75%,
+            #9932cc 100%) !important;
+    background-size: 400% 400%;
+    animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* FRASE MOTIVADORA QUE CAE */
+.motivational-quote {
+    position: fixed;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 25px;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(138, 43, 226, 0.8));
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 0.6s ease;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 105, 180, 0.5);
+    text-align: center;
+    max-width: 400px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Ajustes de frases motivadoras para móviles */
+@media (max-width: 768px) {
+    .motivational-quote {
+        font-size: 16px;
+        padding: 12px 20px;
+        max-width: 300px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .motivational-quote {
+        font-size: 14px;
+        padding: 10px 15px;
+        max-width: 280px;
+        border-radius: 10px;
+        left: 5% !important;
+        right: 5% !important;
+        width: 90% !important;
+    }
+}
+
+.motivational-quote.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.motivational-quote.fall {
+    animation: fallDown 4s ease-in forwards;
+}
+
+@keyframes fallDown {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(-1deg);
+    }
+}
+
+/* Posiciones random para las frases */
+.quote-pos-1 {
+    top: 20%;
+    left: 10%;
+}
+
+.quote-pos-2 {
+    top: 30%;
+    right: 15%;
+}
+
+.quote-pos-3 {
+    top: 60%;
+    left: 20%;
+}
+
+.quote-pos-4 {
+    top: 40%;
+    right: 10%;
+}
+
+.quote-pos-5 {
+    top: 70%;
+    left: 60%;
+}
+
+.quote-pos-6 {
+    top: 15%;
+    left: 70%;
+}
+
+/* Ajustes de posiciones para móviles */
+@media (max-width: 768px) {
+    .quote-pos-1 {
+        top: 25%;
+        left: 5%;
+    }
+
+    .quote-pos-2 {
+        top: 35%;
+        right: 5%;
+    }
+
+    .quote-pos-3 {
+        top: 65%;
+        left: 5%;
+    }
+
+    .quote-pos-4 {
+        top: 45%;
+        right: 5%;
+    }
+
+    .quote-pos-5 {
+        top: 75%;
+        left: 5%;
+    }
+
+    .quote-pos-6 {
+        top: 20%;
+        left: 5%;
+    }
+}
+
+/* Optimizaciones adicionales para dispositivos móviles */
+
+/* Mejora el rendimiento en móviles */
+@media (max-width: 768px) {
+    * {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+
+    /* Reduce la complejidad visual en móviles */
+    body::before {
+        animation: none;
+    }
+
+    .LOGO img,
+    .motivational-quote {
+        animation-duration: 2s;
+    }
+}
+
+/* Orientación landscape en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding-top: 80px;
+    }
+
+    .LOGO {
+        top: 5px;
+    }
+
+    .LOGO img {
+        width: 120px;
+    }
+
+    .auth-container,
+    .card-custom {
+        padding: 1.5rem;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 320px) {
+
+    .auth-container,
+    .card-custom {
+        padding: 1rem;
+        min-width: 280px;
+        max-height: calc(100vh - 100px);
+        /* Altura máxima muy ajustada */
+        overflow-y: auto;
+        margin-top: 0;
+    }
+
+    h1,
+    h2,
+    .form-title {
+        font-size: 1.3rem;
+    }
+
+    .LOGO img {
+        width: 130px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    .input-custom,
+    .button-custom,
+    button[type="submit"],
+    .primary-button,
+    button {
+        height: 3rem;
+        font-size: 15px;
+    }
+}
+
+/* Estilos adicionales para evitar scroll del body en móviles */
+@media (max-width: 768px) {
+    html {
+        overflow: hidden;
+        /* Evita scroll en el documento */
+        height: 100vh;
+    }
+
+    /* Personalización del scrollbar interno del formulario */
+    .auth-container::-webkit-scrollbar,
+    .card-custom::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .auth-container::-webkit-scrollbar-track,
+    .card-custom::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+    }
+
+    .auth-container::-webkit-scrollbar-thumb,
+    .card-custom::-webkit-scrollbar-thumb {
+        background: var(--btn-gradient);
+        border-radius: 3px;
+    }
+
+    .auth-container::-webkit-scrollbar-thumb:hover,
+    .card-custom::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(45deg, #9140e8, #ff3998);
+    }
+}
+
+
+/* Contenedor de input + ícono */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* El input ocupa todo el ancho */
+.password-wrapper input {
+    width: 100%;
+    padding-right: 2.5rem;
+    /* espacio para el ícono */
+}
+
+/* Contenedor de los íconos */
+.password-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* Íconos */
+.password-toggle svg {
+    width: 22px;
+    height: 22px;
+    stroke: #6b7280;
+    /* gris */
+    transition: 0.2s;
+}
+
+/* Hover efecto */
+.password-toggle:hover svg {
+    stroke: #374151;
+    /* gris más oscuro */
+}
+
+/* Ocultar con clase hidden */
+.hidden {
+    display: none;
+}
+
+
+/* Color rosado para el ojo y la línea */
+.password-toggle svg {
+    color: #ec4899;
+    /* Rosado tailwind: fuchsia-500 */
+}
+
+/* Opcional: cambiar al pasar el cursor */
+.password-toggle:hover svg {
+    color: #f472b6;
+    /* Rosado más claro */
+}

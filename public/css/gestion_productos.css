@@ -1,0 +1,863 @@
+/* ===== Variables globales ===== */
+:root {
+    --primary-gradient: linear-gradient(135deg, #4a0954 0%, #ff69b4 100%);
+    --panel-bg: rgba(0, 0, 0, 0.6);
+    --btn-gradient: linear-gradient(45deg, #7928ca, #ff0080);
+    --btn-gradient-hover: linear-gradient(45deg, #9140e8, #ff3998);
+    --border-color: rgba(255, 255, 255, 0.15);
+    --input-bg: rgba(30, 30, 30, 0.7);
+    --text-color: #fff;
+    --stock-high: #43ba43;
+    --stock-medium: #ffcc00;
+    --stock-low: #ff3b30;
+    --shadow-primary: 0 0 25px rgba(0, 0, 0, 0.6);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.4);
+    --border-radius: 16px;
+    --border-radius-sm: 8px;
+    --transition: all 0.3s ease;
+}
+
+/* ===== Reset base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    color: var(--text-color);
+    padding: 1rem;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Fondo de estrellas mejorado */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(255, 133, 192, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 80% 50%, rgba(195, 133, 255, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 60px 60px, 100px 100px, 150px 150px;
+    background-position: 0 0, 25px 25px, 50px 50px;
+    opacity: 0.4;
+    z-index: -1;
+    animation: starMove 20s linear infinite;
+}
+
+@keyframes starMove {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+
+    100% {
+        transform: translateX(-50px) translateY(-50px);
+    }
+}
+
+/* ===== Contenedor principal ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-primary);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+/* Efecto de brillo sutil en los paneles */
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+/* ===== Títulos ===== */
+.title-panel,
+.panel h1 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: colorChange 8s infinite;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.panel h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes colorChange {
+    0% {
+        color: #4a86e8;
+        text-shadow: 0 0 15px rgba(74, 134, 232, 0.5);
+    }
+
+    25% {
+        color: #43ba43;
+        text-shadow: 0 0 15px rgba(67, 186, 67, 0.5);
+    }
+
+    50% {
+        color: #e84a9e;
+        text-shadow: 0 0 15px rgba(232, 74, 158, 0.5);
+    }
+
+    75% {
+        color: #9c4ae8;
+        text-shadow: 0 0 15px rgba(156, 74, 232, 0.5);
+    }
+
+    100% {
+        color: #4a86e8;
+        text-shadow: 0 0 15px rgba(74, 134, 232, 0.5);
+    }
+}
+
+/* ===== Botones ===== */
+/* Estilos unificados para todos los botones de acción */
+.btn-nuevo-producto,
+.btn-nuevo-usuario,
+.btn-editar,
+.btn-eliminar,
+.btn-form,
+.btn-cancel,
+.btn-resetear,
+.btn-limpiar-filtros {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    font-size: 0.95rem;
+}
+
+/* Degradados y colores de fondo específicos */
+.btn-nuevo-producto,
+.btn-nuevo-usuario,
+.btn-editar,
+.btn-form {
+    background: var(--btn-gradient);
+}
+
+.btn-cancel,
+.btn-limpiar-filtros {
+    background: linear-gradient(45deg, #6c757d, #495057);
+}
+
+.btn-eliminar {
+    background: linear-gradient(45deg, #dc2626, #ef4444);
+}
+
+.btn-resetear {
+    background: linear-gradient(45deg, #f59e0b, #d97706);
+}
+
+/* Efectos hover para todos los botones de acción */
+.btn-nuevo-producto:hover,
+.btn-nuevo-usuario:hover,
+.btn-editar:hover,
+.btn-form:hover {
+    background: var(--btn-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(121, 40, 202, 0.4);
+}
+
+.btn-cancel:hover,
+.btn-limpiar-filtros:hover {
+    background: linear-gradient(45deg, #495057, #343a40);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(108, 117, 125, 0.4);
+}
+
+.btn-eliminar:hover {
+    background: linear-gradient(45deg, #b91c1c, #dc2626);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+.btn-resetear:hover {
+    background: linear-gradient(45deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+}
+
+/* Efecto de ondas en botones */
+.btn-nuevo-producto::before,
+.btn-nuevo-usuario::before,
+.btn-editar::before,
+.btn-eliminar::before,
+.btn-form::before,
+.btn-cancel::before,
+.btn-resetear::before,
+.btn-limpiar-filtros::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.btn-nuevo-producto:active::before,
+.btn-nuevo-usuario:active::before,
+.btn-editar:active::before,
+.btn-eliminar:active::before,
+.btn-form:active::before,
+.btn-cancel:active::before,
+.btn-resetear:active::before,
+.btn-limpiar-filtros:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Contenedor para botones de acción para crear espacio entre ellos */
+.botones-accion {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Separador entre botones */
+.separador {
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: normal;
+}
+
+/* ===== Búsqueda y Filtros ===== */
+.search-filter-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.search-box {
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    background: var(--input-bg);
+    color: #fff;
+    transition: var(--transition);
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #ff69b4;
+    box-shadow: 0 0 12px rgba(255, 105, 180, 0.4);
+    background: rgba(30, 30, 30, 0.9);
+}
+
+.filter-box {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    background: var(--input-bg);
+    color: #fff;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #ff69b4;
+    box-shadow: 0 0 12px rgba(255, 105, 180, 0.4);
+}
+
+.filter-select option {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.no-results {
+    text-align: center;
+    padding: 30px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-sm);
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.no-results.hidden {
+    display: none;
+}
+
+/* ===== Leyenda de Usuarios ===== */
+.legend {
+    display: flex;
+    gap: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.legend h4 {
+    font-weight: bold;
+    color: #fff;
+    margin-right: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+
+.legend-color-box {
+    width: 20px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 2px;
+}
+
+.legend-text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.active-user {
+    background-color: rgba(67, 186, 67, 0.3);
+    border: 1px solid var(--stock-high);
+}
+
+.inactive-user {
+    background-color: rgba(255, 59, 48, 0.3);
+    border: 1px solid var(--stock-low);
+}
+
+.styled-table .inactivo {
+    color: var(--stock-low) !important;
+    font-weight: bold;
+}
+
+/* ===== Tablas ===== */
+.responsive-table {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.95rem;
+}
+
+.styled-table th,
+.styled-table td {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.styled-table th {
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.styled-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.styled-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.styled-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.acciones-cell {
+    white-space: nowrap;
+}
+
+/* Colores de stock mejorados */
+.stock-alto {
+    color: var(--stock-high);
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(67, 186, 67, 0.3);
+}
+
+.stock-medio {
+    color: var(--stock-medium);
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+}
+
+.stock-bajo {
+    color: var(--stock-low);
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(255, 59, 48, 0.3);
+}
+
+/* ===== Alertas ===== */
+.alert {
+    padding: 1rem 1.2rem;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: slideInDown 0.4s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: rgba(67, 186, 67, 0.15);
+    border: 1px solid rgba(67, 186, 67, 0.4);
+    color: var(--stock-high);
+}
+
+.alert-error {
+    background: rgba(255, 59, 48, 0.15);
+    border: 1px solid rgba(255, 59, 48, 0.4);
+    color: var(--stock-low);
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: var(--panel-bg);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    width: 95%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+    opacity: 0.7;
+    transition: var(--transition);
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(90deg);
+}
+
+/* Info de usuario en modal */
+.user-info {
+    background-color: rgba(116, 9, 66, 0.3);
+    padding: 10px 15px;
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid #ff69b4;
+    margin-bottom: 1rem;
+}
+
+.user-info p {
+    margin: 0;
+    color: #fff;
+}
+
+/* ===== Formularios ===== */
+.form-grid-2,
+.form-grid-3 {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.form-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: #fff;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ff69b4;
+    box-shadow: 0 0 12px rgba(255, 105, 180, 0.4);
+    background: rgba(30, 30, 30, 0.9);
+}
+
+.form-group select option {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.form-text {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 4px;
+    display: block;
+}
+
+.form-eliminar {
+    display: inline;
+}
+
+/* Botones del modal */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== Utilidades ===== */
+.text-center {
+    text-align: center;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.mb-3 {
+    margin-bottom: 1.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 2rem;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gap-1 {
+    gap: 1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== Loading Spinner ===== */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Scrollbar personalizada ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 105, 180, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 105, 180, 0.7);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 1024px) {
+    body {
+        padding: 1rem;
+    }
+
+    .panel {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .form-grid-2,
+    .form-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+        width: 98%;
+        margin: 1rem;
+    }
+
+    .styled-table th,
+    .styled-table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .btn-nuevo-producto,
+    .btn-nuevo-usuario,
+    .btn-editar,
+    .btn-eliminar,
+    .btn-form,
+    .btn-cancel,
+    .btn-resetear,
+    .btn-limpiar-filtros {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .botones-accion {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .separador {
+        display: none;
+    }
+
+    .search-filter-container {
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .filter-box {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .filter-select {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .title-panel,
+    .panel h1 {
+        font-size: 1.4rem;
+    }
+
+    .styled-table {
+        font-size: 0.85rem;
+    }
+
+    .styled-table th,
+    .styled-table td {
+        padding: 10px 8px;
+    }
+
+    .modal-content {
+        padding: 1rem;
+    }
+
+    .legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

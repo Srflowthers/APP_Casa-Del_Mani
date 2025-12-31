@@ -1,0 +1,367 @@
+/* ========================================
+   🎨 SISTEMA DE NOTIFICACIONES TOAST
+   Colores personalizados de la tienda
+   ======================================== */
+
+:root {
+    /* Colores base de la tienda */
+    --notify-primary: #bb2166ff;
+    --notify-primary-light: #ff69b4;
+    --notify-primary-dark: #8a1850;
+    --notify-secondary: #4a0954;
+    --notify-accent: #7928ca;
+    
+    /* Gradientes de la tienda */
+    --notify-gradient-primary: linear-gradient(135deg, #bb2166ff 0%, #ff69b4 100%);
+    --notify-gradient-secondary: linear-gradient(135deg, #4a0954 0%, #7928ca 100%);
+    --notify-gradient-success: linear-gradient(135deg, #bb2166ff 0%, #ff69b4 50%, #ffc0cb 100%);
+    --notify-gradient-info: linear-gradient(135deg, #7928ca 0%, #9140e8 100%);
+    --notify-gradient-warning: linear-gradient(135deg, #ff69b4 0%, #ffc0cb 100%);
+}
+
+/* ========================================
+   📢 CONTENEDOR DE NOTIFICACIONES
+   ======================================== */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--notify-gradient-primary);
+    padding: 18px 28px;
+    border-radius: 16px;
+    box-shadow: 
+        0 8px 32px rgba(187, 33, 102, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    z-index: 10000;
+    transform: translateX(120%);
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
+                opacity 0.3s ease;
+    opacity: 0;
+    max-width: 420px;
+    min-width: 300px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.toast-notification.show {
+    transform: translateX(0);
+    opacity: 1;
+    animation: toastPulse 0.5s ease-out;
+}
+
+/* Animación de entrada con pulso */
+@keyframes toastPulse {
+    0% {
+        transform: translateX(0) scale(0.95);
+    }
+    50% {
+        transform: translateX(0) scale(1.02);
+    }
+    100% {
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* ========================================
+   🎯 TIPOS DE NOTIFICACIONES
+   ======================================== */
+
+/* ✅ Éxito (Crear/Actualizar Producto) */
+.toast-success {
+    background: var(--notify-gradient-success);
+    box-shadow: 
+        0 8px 32px rgba(187, 33, 102, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+        0 0 20px rgba(255, 105, 180, 0.4);
+}
+
+/* ℹ️ Información (Actualizaciones automáticas) */
+.toast-info {
+    background: var(--notify-gradient-info);
+    box-shadow: 
+        0 8px 32px rgba(121, 40, 202, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+        0 0 20px rgba(145, 64, 232, 0.4);
+}
+
+/* ⚠️ Advertencia */
+.toast-warning {
+    background: var(--notify-gradient-warning);
+    box-shadow: 
+        0 8px 32px rgba(255, 105, 180, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+        0 0 20px rgba(255, 192, 203, 0.4);
+}
+
+/* ❌ Error */
+.toast-error {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    box-shadow: 
+        0 8px 32px rgba(220, 38, 38, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+/* ========================================
+   🎨 ELEMENTOS INTERNOS
+   ======================================== */
+
+/* Icono circular con efecto de brillo */
+.toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--notify-primary);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        0 0 0 3px rgba(255, 255, 255, 0.2);
+    animation: iconPulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+/* Animación de pulso en el icono */
+@keyframes iconPulse {
+    0%, 100% {
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.2),
+            0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.3),
+            0 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+}
+
+.toast-info .toast-icon {
+    color: var(--notify-accent);
+}
+
+.toast-warning .toast-icon {
+    color: #ff69b4;
+}
+
+.toast-error .toast-icon {
+    color: #dc2626;
+}
+
+/* Mensaje de texto */
+.toast-message {
+    flex: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+}
+
+/* ========================================
+   ✨ EFECTO DE ACTUALIZACIÓN DE PRECIO
+   ======================================== */
+
+/* Transición suave base para celdas de precio */
+.precio-cell {
+    transition: all 0.4s ease;
+    position: relative;
+    font-weight: 600;
+}
+
+/* Efecto de actualización con gradiente de la tienda */
+.precio-actualizado {
+    background: linear-gradient(90deg, 
+        rgba(187, 33, 102, 0.15) 0%, 
+        rgba(255, 105, 180, 0.25) 50%, 
+        rgba(187, 33, 102, 0.15) 100%) !important;
+    box-shadow: 
+        0 0 20px rgba(187, 33, 102, 0.3),
+        inset 0 0 10px rgba(255, 105, 180, 0.2);
+    color: #ff69b4 !important;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    animation: priceUpdate 1.5s ease-out;
+}
+
+/* Animación de actualización de precio */
+@keyframes priceUpdate {
+    0% {
+        background: linear-gradient(90deg, 
+            rgba(187, 33, 102, 0.05) 0%, 
+            rgba(255, 105, 180, 0.1) 50%, 
+            rgba(187, 33, 102, 0.05) 100%);
+        transform: scale(1);
+    }
+    25% {
+        background: linear-gradient(90deg, 
+            rgba(187, 33, 102, 0.2) 0%, 
+            rgba(255, 105, 180, 0.35) 50%, 
+            rgba(187, 33, 102, 0.2) 100%);
+        transform: scale(1.05);
+    }
+    50% {
+        background: linear-gradient(90deg, 
+            rgba(187, 33, 102, 0.25) 0%, 
+            rgba(255, 105, 180, 0.4) 50%, 
+            rgba(187, 33, 102, 0.25) 100%);
+        transform: scale(1);
+    }
+    100% {
+        background: linear-gradient(90deg, 
+            rgba(187, 33, 102, 0.15) 0%, 
+            rgba(255, 105, 180, 0.25) 50%, 
+            rgba(187, 33, 102, 0.15) 100%);
+        transform: scale(1);
+    }
+}
+
+/* Efecto de brillo adicional */
+.precio-actualizado::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+    animation: shimmer 1.5s ease-out;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* ========================================
+   📱 RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .toast-notification {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        max-width: calc(100% - 40px);
+        min-width: unset;
+        padding: 16px 20px;
+        font-size: 14px;
+    }
+    
+    .toast-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .toast-notification {
+        bottom: 15px;
+        right: 15px;
+        left: 15px;
+        max-width: calc(100% - 30px);
+        padding: 14px 18px;
+        font-size: 13px;
+        gap: 12px;
+    }
+    
+    .toast-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   🎭 MÚLTIPLES NOTIFICACIONES
+   ======================================== */
+
+/* Contenedor para múltiples notificaciones (opcional) */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.toast-container .toast-notification {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    pointer-events: all;
+}
+
+/* ========================================
+   🌟 EFECTOS ADICIONALES
+   ======================================== */
+
+/* Efecto de hover en notificaciones (opcional) */
+.toast-notification:hover {
+    transform: translateX(0) scale(1.02);
+    box-shadow: 
+        0 12px 40px rgba(187, 33, 102, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Barra de progreso opcional */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 0 0 16px 16px;
+    animation: toastProgress 3s linear forwards;
+}
+
+@keyframes toastProgress {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* Botón de cerrar opcional */
+.toast-close {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
